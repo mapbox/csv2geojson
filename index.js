@@ -159,8 +159,8 @@ function csv2geojson(x, options, callback) {
             lonf = parseFloat(lonk);
             latf = parseFloat(latk);
 
-            if (isNaN(lonf) ||
-                isNaN(latf)) {
+            if (!isFinite(lonf) ||
+                !isFinite(latf)) {
                 errors.push({
                     message: 'A row contained an invalid value for latitude or longitude',
                     row: parsed[i],
