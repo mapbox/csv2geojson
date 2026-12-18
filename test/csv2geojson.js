@@ -260,3 +260,12 @@ describe('csv2geojson', function () {
         });
     });
 });
+
+it('reports non-finite coordinates and keeps the valid rows', function (done) {
+    csv2geojson.csv2geojson('lat,lon\nInfinity,1\n2,-Infinity\n0,3', function (err, data) {
+        expect(data.features.length).to.eql(1);
+        expect(data.features[0].geometry.coordinates).to.eql([3, 0]);
+        expect(err.map(function (e) { return e.index; })).to.eql([0, 1]);
+        done();
+    });
+});
